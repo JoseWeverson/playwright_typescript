@@ -1,0 +1,59 @@
+[
+  {
+    "name": "Erro de Validação",
+    "messageRegex": ".*AssertionError.*",
+    "matchedStatuses": ["failed"]
+  },
+  {
+    "name": "Erro de Timeout",
+    "messageRegex": ".*Timeout.*",
+    "matchedStatuses": ["failed"]
+  },
+  {
+    "name": "Erro de API",
+    "messageRegex": ".*500.*|.*API.*",
+    "matchedStatuses": ["failed"]
+  },
+  {
+    "name": "Erro de API",
+    "messageRegex": ".*401.*|.*API.*",
+    "matchedStatuses": ["failed"]
+  },
+  {
+    "name": "Erro de API",
+    "messageRegex": ".*422.*|.*API.*",
+    "matchedStatuses": ["failed"]
+  },
+  [
+  {
+    "name": "Erros de Validação",
+    "messageRegex": ".*AssertionError.*|.*não definido.*",
+    "matchedStatuses": ["failed"]
+  },
+  {
+    "name": "Assertion Errors",
+    "matchedStatuses": ["failed"],
+    "messageRegex": ".*expect.*"
+  },
+  {
+    "name": "Timeout Errors",
+    "matchedStatuses": ["failed"],
+    "messageRegex": ".*Timeout.*"
+  },
+  {
+    "name": "API Errors",
+    "matchedStatuses": ["failed"],
+    "messageRegex": "*400*|*401*|.*404*|.*422*|.*500.*|.*502.*|.*503.*"
+  },
+  {
+    "name": "UI Element Not Found",
+    "matchedStatuses": ["failed"],
+    "messageRegex": ".*locator.*|.*not found.*"
+  },
+  {
+    "name": "Assertion Errors",
+    "matchedStatuses": ["failed"],
+    "messageRegex": ".*expect.*"
+  }
+]
+]

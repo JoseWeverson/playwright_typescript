@@ -1,0 +1,1 @@
+Story: Close a GitHub issue

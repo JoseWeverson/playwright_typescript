@@ -1,0 +1,7 @@
+{
+  "name": "Automação de Testes",
+  "type": "QA",
+  "build": "v1.2.3",
+  "reportUrl": "http://meurepo.com/reports",
+  "reportName": "Allure Report Playwright"
+}

@@ -1,0 +1,1 @@
+Story: Criar um novo usuário com sucesso

@@ -1,0 +1,1 @@
+Story: bloquear proposital para Allure

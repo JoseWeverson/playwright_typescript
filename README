@@ -1,0 +1,132 @@
+🚀 Playwright + TypeScript + Cucumber (BDD)
+
+Automação de testes UI e API com foco em escalabilidade e boas práticas.
+
+📦 Tecnologias
+
+Playwright – automação de browsers
+
+TypeScript – tipagem e manutenção
+
+Cucumber (BDD) – testes legíveis por negócio
+
+Dotenv – variáveis de ambiente
+
+Page Object Model (POM) – organização de telas e ações
+
+🛠️ Pré-requisitos
+
+Node.js v18+
+
+npm ou yarn
+
+node -v
+npm -v
+⚙️ Instalação
+git clone <URL_DO_REPOSITORIO>
+cd playwright_typescript
+npm install
+npx playwright install
+🌐 Configuração do Ambiente
+
+Crie .env na raiz:
+
+BASE_URL=https://www.btgpactual.com
+API_URL=http://127.0.0.1:8000
+EMAIL=teste@gmail.com
+PASSWORD=suasenha
+HEADLESS=true
+
+Dica: Não versionar o .env.
+
+▶️ Executando Testes
+
+Todos os testes:
+
+npx cucumber-js
+
+Por tag específica:
+
+npx cucumber-js --tags @abrir_conta
+npx cucumber-js --tags @ui
+npx cucumber-js --tags @api
+
+Modo headful:
+
+HEADLESS=false
+🧪 Tags Disponíveis
+Tag	Descrição
+@ui	Testes que abrem navegador
+@api	Testes apenas de API
+🏗️ Estrutura do Projeto
+tests/
+ ├── bdd/
+ │    ├── features/
+ │    ├── steps/
+ │    ├── support/
+ │    ├── config/
+ │    ├── factories/
+ ├── pages/
+ │    ├── ui/
+ ├── Elements/
+📌 Boas Práticas
+
+Features independentes
+
+Reutilizar steps
+
+Separar UI e API
+
+Variáveis de ambiente
+
+🔥 Comandos Úteis
+
+Atualizar browsers:
+
+npx playwright install --force
+
+Gerar relatório HTML (se configurado):
+
+npx cucumber-js --format html:reports/report.html
+📊 Allure Report
+
+macOS: brew install allure
+
+Windows / npm: npm install -g allure-commandline --save-dev
+
+rm -rf allure-report
+mkdir -p allure-results
+cp -f allure-config/* allure-results/
+npx allure-commandline generate allure-results -o allure-report --clean
+npx allure-commandline open allure-report
+
+Gerar relatório em PDF:
+npm run allure:pdf 
+
+Resumo:
+Projeto estruturado para automação E2E e API, com Page Object Model, Custom World, Hooks por tag, Factory Pattern e variáveis de ambiente, garantindo manutenção, reuso e escalabilidade.
+
+
+Idioma - Inglês
+kebab-case - para arquivos
+PascalCase - para classes
+camelCase - para métodos/variáveis
+UPPER_SNAKE_CASE - para constantes
+
+| Type                    | Convention       | Example (Text)         | Example (Code)                                          |
+| ----------------------- | ---------------- | ---------------------- | ------------------------------------------------------- |
+| **Files**               | kebab-case       | login-page.ts          | `login-page.ts`                                         |
+|                         |                  | user-profile.spec.ts   | `user-profile.spec.ts`                                  |
+|                         |                  | api-request-factory.ts | `api-request-factory.ts`                                |
+| **Classes**             | PascalCase       | LoginPage              | `export class LoginPage {}`                             |
+|                         |                  | UserProfile            | `export class UserProfile {}`                           |
+|                         |                  | ApiRequestFactory      | `export class ApiRequestFactory {}`                     |
+| **Methods / Variables** | camelCase        | fillLoginForm()        | `async fillLoginForm(): Promise<void> {}`               |
+|                         |                  | submitLogin()          | `async submitLogin(): Promise<void> {}`                 |
+|                         |                  | userProfileData        | `const userProfileData = {...}`                         |
+|                         |                  | loginEmail             | `let loginEmail = 'test@gmail.com';`                    |
+| **Constants**           | UPPER_SNAKE_CASE | BASE_URL               | `export const BASE_URL = 'https://www.btgpactual.com';` |
+|                         |                  | API_URL                | `export const API_URL = 'http://127.0.0.1:8000';`       |
+|                         |                  | LOGIN_EMAIL            | `export const LOGIN_EMAIL = 'test@gmail.com';`          |
+|                         |                  | LOGIN_PASSWORD         | `export const LOGIN_PASSWORD = 'suasenha';`             |
+|                         |                  | HEADLESS               | `export const HEADLESS = true;`                         |

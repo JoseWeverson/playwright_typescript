@@ -1,0 +1,47 @@
+{
+  "name": "playwright_typescript",
+  "version": "1.0.0",
+  "main": "index.js",
+  "type": "commonjs",
+  "scripts": {
+    "test": "playwright test",
+    "test:bdd": "cucumber-js",
+    "test:bdd:ui": "cucumber-js --tags @abrir_conta",
+    "test:bdd:api": "cucumber-js --tags @api",
+    "allure:serve": "allure-commandline serve allure-results",
+    "allure:generate": "allure-commandline generate allure-results -o allure-report --clean",
+    "report:allure": "npx allure-commandline serve allure-results",
+    "clean:directory": "rm -rf allure-results",
+    "save:history": "mkdir -p temp-history && cp -r allure-report/history temp-history 2>/dev/null || true",
+    "restore:history": "cp -r temp-history/history allure-report 2>/dev/null || true",
+    "clean:allure": "rimraf allure-results allure-report",
+    "generate:allure": "npm run save:history && npx allure-commandline generate allure-results -o allure-report --clean && npm run restore:history",
+    "open:allure": "npx allure-commandline open allure-report",
+    "allure:pdf": "npx ts-node ./tests/bdd/scripts/generate-report-pdf.ts"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "description": "",
+  "devDependencies": {
+    "@cucumber/cucumber": "^12.7.0",
+    "@cucumber/html-formatter": "^23.0.0",
+    "@playwright/test": "^1.58.2",
+    "@types/node": "^25.2.2",
+    "allure-commandline": "^2.36.0",
+    "allure-cucumberjs": "^3.4.5",
+    "allure-playwright": "^3.4.5",
+    "dotenv": "^17.2.4",
+    "http-server": "^14.1.1",
+    "multiple-cucumber-html-reporter": "^3.10.0",
+    "playwright": "^1.58.2",
+    "ts-node": "^10.9.2",
+    "typescript": "^5.9.3"
+  },
+  "dependencies": {
+    "ajv": "^8.18.0",
+    "axios": "^1.13.6",
+    "html-pdf": "^3.0.1",
+    "swagger-client": "^3.37.0"
+  }
+}
